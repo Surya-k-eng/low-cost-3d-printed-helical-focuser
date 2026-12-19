@@ -12,6 +12,21 @@ Interactive 3D viewer + STL models + design data for a field-deployable plankton
 
 ---
 
+## Why this design: fixed camera, objective on the thread, locked focus
+
+The camera and the specimen slide are fixed. The RMS objective rides on the helical thread. Turning the thread therefore changes two distances at once:
+
+- **Objective to specimen.** This is the focus adjustment (modelled working distance 0.6 mm, depth of field ≈ 1.3 µm, see [section 3](#3-optical-specification-from-the-paper-table-i)).
+- **Objective to camera.** This is the **tube length**: the distance from the objective shoulder to the image plane (the sensor). A finite-conjugate objective such as this 45× / 0.65 NA, 160 / 0.17 lens is designed for a tube length of 160 mm.
+
+In a commercial microscope a rigid body tube holds the tube length and focusing moves the stage or the whole tube. A home-built tube can't hold that distance precisely and tends to be uncalibrated. This focuser is therefore used as a **one-time adjustment**: turn the thread to find best focus, then **lock the adjuster with glue** (743 Flex Instant Glue at the nut-base interface; no axial drift detected after locking under manual handling, see [section 4](#4-fabrication-paper-table-ii-and-section-iii)). Once locked, the optical path stays fixed, which suits a field-deployable instrument, and the whole fix costs only printed parts and a drop of glue.
+
+Because the camera is fixed, the tube length changes by the same amount as the focusing travel. Measured tube-length shift over the working focus range: _to be added_.
+
+Model-versus-paper points to verify are listed in [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md).
+
+---
+
 ## 1. Component index
 
 All coordinates are millimetres in the viewer's assembly frame: **z is up and along the thread axis; the optical axis is x = 0, y = 3**. Sizes are measured from the meshes.
@@ -74,14 +89,14 @@ See [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) for model-versus-paper points
 
 ## 5. Imaging hardware: Raspberry Pi 5 + camera
 
-![Raspberry Pi 5 and camera (replace this placeholder with your photo)](images/pi5_camera.png)
-
-*Placeholder: drop your photo at `images/pi5_camera.jpg` and change the filename above.*
+<!-- To add a photo later, save it as images/pi5_camera.jpg and uncomment the next line:
+![Raspberry Pi 5 and camera](images/pi5_camera.jpg)
+-->
 
 | Item | Value |
 |---|---|
 | Computer | Raspberry Pi 5 |
-| Camera model | _fill in (e.g. Camera Module 3 or HQ Camera)_ |
+| Camera model | picam HQ Camera |
 | Camera connector on the Pi 5 | two connectors labelled CAM/DISP0 and CAM/DISP1; use either |
 | Cable | Pi 5 uses the mini 22-pin connector, so a Standard–Mini camera cable is needed |
 | Software | rpicam-apps / Picamera2 |
@@ -92,11 +107,11 @@ Official documentation: <https://www.raspberrypi.com/documentation/accessories/c
 
 | Fig. | Image |
 |---|---|
-| 1 (a) Focuser base / tube (CAD) | ![](images/paper/fig1a_focuser_base_tube_cad.png) |
-| 1 (b) Threaded focuser part (CAD) | ![](images/paper/fig1b_threaded_focuser_part_cad.png) |
-| 1 (c) Slider / flow-cell holder (CAD) | ![](images/paper/fig1c_slider_flow_cell_holder_cad.png) |
-| 2 (a) Full assembly, printed | ![](images/paper/fig2a_full_assembly_printed.png) |
-| 2 (b) Slider / flow-cell holder, printed | ![](images/paper/fig2b_slider_flow_cell_holder_printed.png) |
+| 1 (a) Focuser base / tube (CAD) | <img src="images/paper/fig1a_focuser_base_tube_cad.png" alt="Fig. 1a Focuser base / tube (CAD)" width="220"> |
+| 1 (b) Threaded focuser part (CAD) | <img src="images/paper/fig1b_threaded_focuser_part_cad.png" alt="Fig. 1b Threaded focuser part (CAD)" width="220"> |
+| 1 (c) Slider / flow-cell holder (CAD) | <img src="images/paper/fig1c_slider_flow_cell_holder_cad.png" alt="Fig. 1c Slider / flow-cell holder (CAD)" width="220"> |
+| 2 (a) Full assembly, printed | <img src="images/paper/fig2a_full_assembly_printed.png" alt="Fig. 2a Full assembly, printed" width="220"> |
+| 2 (b) Slider / flow-cell holder, printed | <img src="images/paper/fig2b_slider_flow_cell_holder_printed.png" alt="Fig. 2b Slider / flow-cell holder, printed" width="220"> |
 
 ## 7. Repository layout
 
@@ -107,7 +122,7 @@ low-cost-3d-printed-helical-focuser/
 ├── LICENSE
 ├── .nojekyll
 ├── models/               five STL files, assembled pose at 0 turns
-├── images/               isometric GIF + preview, Pi 5 placeholder, paper figures
+├── images/               isometric GIF + preview, paper figures
 └── docs/DESIGN_NOTES.md  model-versus-paper checks
 ```
 
